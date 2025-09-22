@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BrillArte - Perfil</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="header">
+    <img src="img/logo.png" alt="Logo BrillArte" class="logo" />
+    <nav class="nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="product.html">Productos</a></li>
+        <li><a href="cart.html">Carrito</a></li>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+        <li><a href="profile.html" class="active">Perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="profile-section" class="auth-page">
+    <section class="auth-card">
+      <h1>Perfil</h1>
+      <p><strong>Nombre:</strong> <span id="profile-name">Cargando...</span></p>
+      <p><strong>Correo:</strong> <span id="profile-email">Cargando...</span></p>
+
+      <div style="margin-top:18px;">
+        <button id="btn-logout" class="btn btn-primary">Cerrar sesión</button>
+      </div>
+
+      <hr style="margin:18px 0;">
+
+      <h2>Historial de Pedidos</h2>
+      <div id="profile-orders">
+        <!-- Aquí se listan las órdenes del usuario -->
+        <p>Cargando pedidos...</p>
+      </div>
+
+      <hr style="margin:18px 0;">
+
+      <h2>Cambiar contraseña</h2>
+      <form id="changePasswordForm" class="change-password-form">
+        <label for="oldPassword">Contraseña actual</label>
+        <input id="oldPassword" type="password" required placeholder="Contraseña actual">
+
+        <label for="newPasswordProf">Nueva contraseña</label>
+        <input id="newPasswordProf" type="password" required placeholder="Nueva contraseña">
+
+        <label for="newPasswordProf2">Confirmar nueva contraseña</label>
+        <input id="newPasswordProf2" type="password" required placeholder="Repita la nueva contraseña">
+
+        <button type="submit" class="btn">Actualizar contraseña</button>
+      </form>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 BrillArte</p>
+  </footer>
+</body>
+</html>

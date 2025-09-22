@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrillArte - Iniciar sesión</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="header">
+    <img src="img/logo.png" alt="Logo BrillArte" class="logo" />
+    <nav class="nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="product.html">Productos</a></li>
+        <li><a href="cart.html">Carrito</a></li>
+        <li><a href="login.html" class="active">Iniciar Sesión</a></li>
+        <li><a href="profile.html">perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card" aria-labelledby="login-title">
+      <h1 id="login-title">Iniciar sesión</h1>
+
+      <form id="loginForm" novalidate>
+        <label for="loginEmail">Correo electrónico</label>
+        <input id="loginEmail" name="email" type="email" placeholder="correo@ejemplo.com" required>
+
+        <label for="loginPassword">Contraseña</label>
+        <input id="loginPassword" name="password" type="password" placeholder="••••••••" aria-describedby="pwHelp" required>
+        <small id="pwHelp" class="muted">Nunca compartas tu contraseña. Usa mayúsculas, minúsculas y números.</small>
+
+        <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="recuperar.html">¿Olvidó su contraseña?</a>
+        <button id="goRegister" class="btn btn-link">Registrarse</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 BrillArte</p>
+  </footer>
+
+  <script>
+  // ---- Helpers: hashing (SHA-256) ----
+  async function sha256hex(message) {
+    const enc = new TextEncoder();
+    const data = enc.encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+
+  function getUsers() {
+    try { return JSON.parse(localStorage.getItem('brillarte_users_v1')) || []; }
+    catch { return []; }
+  }
+
+  function findUserByEmail(email) {
+    const users = getUsers();
+    return users.find(u => u.email.toLowerCase() === email.toLowerCase());
+  }
+
+  // ---- Login handling ----
+  document.getElementById('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPassword').value;
+
+    if (!email || !pass) { alert('Complete todos los campos'); return; }
+    const user = findUserByEmail(email);
+    if (!user) { alert('Usuario no encontrado. Verifique su correo o regístrese.'); return; }
+
+    const hashed = await sha256hex(pass);
+    if (hashed === user.passwordHash) {
+      // sesión demo en sessionStorage
+      sessionStorage.setItem('brillarte_user', JSON.stringify({ id: user.id, name: user.name, email: user.email }));
+      alert('Inicio de sesión exitoso. Bienvenido ' + user.name);
+      window.location.href = 'index.html';
+    } else {
+      alert('Contraseña incorrecta.');
+    }
+  });
+
+  // boton registrarse
+  document.getElementById('goRegister').addEventListener('click', () => {
+    window.location.href = 'registro.html';
+  });
+  </script>
+</body>
+</html>

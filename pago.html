@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrillArte - Pago</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="header">
+    <img src="img/logo.png" alt="Logo BrillArte" class="logo" />
+    <nav class="nav">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="product.html">Productos</a></li>
+        <li><a href="cart.html">Carrito</a></li>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+        <li><a href="profile.html">perfil</a></li>
+        <li><a href="profile.html">perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="checkout container">
+    <h1>Pago y Confirmación del Pedido</h1>
+
+    <section class="checkout-grid">
+      <!-- Formulario de facturación / envío / pago -->
+      <form id="checkout-form" class="checkout-form" aria-label="Formulario de pago">
+        <h2>Datos de facturación y envío</h2>
+
+        <label for="fullName">Nombre completo</label>
+        <input id="fullName" name="fullName" type="text" required placeholder="Juan Pérez" />
+
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" required placeholder="correo@ejemplo.com" />
+
+        <label for="address">Dirección</label>
+        <input id="address" name="address" type="text" required placeholder="Calle 123 #45-67" />
+
+        <label for="city">Ciudad</label>
+        <input id="city" name="city" type="text" required placeholder="Bogotá" />
+
+        <h2>Método de pago</h2>
+
+        <label for="cardName">Nombre en la tarjeta</label>
+        <input id="cardName" name="cardName" type="text" required placeholder="Nombre en tarjeta" />
+
+        <label for="cardNumber">Número de tarjeta</label>
+        <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" maxlength="19"
+               placeholder="1234 5678 9012 3456" required />
+
+        <div class="row">
+          <div class="col">
+            <label for="expiry">Fecha expiración (MM/AA)</label>
+            <input id="expiry" name="expiry" type="text" placeholder="08/26" maxlength="5" required />
+          </div>
+          <div class="col">
+            <label for="cvc">CVC</label>
+            <input id="cvc" name="cvc" type="text" inputmode="numeric" maxlength="4" placeholder="123" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Pagar y Confirmar Pedido</button>
+          <a href="cart.html" class="btn btn-link">Volver al carrito</a>
+        </div>
+      </form>
+
+      <!-- Resumen del pedido -->
+      <aside class="order-summary" aria-label="Resumen del pedido">
+        <h2>Resumen del pedido</h2>
+        <div id="order-summary">
+          <!-- Se completa con script.js -->
+        </div>
+        <div class="order-total">
+          <strong>Total:</strong> <span id="order-total">$0</span>
+        </div>
+        <div class="note">
+          <small>Modo demo: el pago se simula y el pedido se guarda localmente. Para integración real usar pasarela (Stripe, PayU, etc.).</small>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 BrillArte - Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>

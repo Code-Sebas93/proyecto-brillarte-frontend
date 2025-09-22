@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrillArte - Registro</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="header">
+    <img src="img/logo.png" alt="Logo BrillArte" class="logo" />
+    <nav class="nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="product.html">Productos</a></li>
+        <li><a href="cart.html">Carrito</a></li>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+        <li><a href="profile.html">perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card" aria-labelledby="reg-title">
+      <h1 id="reg-title">Crear cuenta</h1>
+
+      <form id="regForm" novalidate>
+        <label for="regName">Nombre completo</label>
+        <input id="regName" name="name" type="text" placeholder="Juan Pérez" required>
+
+        <label for="regEmail">Correo electrónico</label>
+        <input id="regEmail" name="email" type="email" placeholder="correo@ejemplo.com" required>
+
+        <label for="regPassword">Contraseña</label>
+        <input id="regPassword" name="password" type="password" placeholder="Crea una contraseña" required>
+
+        <label for="regPassword2">Confirmar contraseña</label>
+        <input id="regPassword2" name="password2" type="password" placeholder="Repita la contraseña" required>
+
+        <button type="submit" class="btn btn-primary">Registrarse</button>
+      </form>
+
+      <div class="auth-links">
+        <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 BrillArte</p>
+  </footer>
+
+  <script>
+  // reutilizamos sha256hex y utilidades
+  async function sha256hex(message) {
+    const enc = new TextEncoder();
+    const data = enc.encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+
+  function getUsers() {
+    try { return JSON.parse(localStorage.getItem('brillarte_users_v1')) || []; }
+    catch { return []; }
+  }
+  function saveUsers(u) { localStorage.setItem('brillarte_users_v1', JSON.stringify(u)); }
+
+  document.getElementById('regForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const pass = document.getElementById('regPassword').value;
+    const pass2 = document.getElementById('regPassword2').value;
+
+    if (!name || !email || !pass || !pass2) { alert('Complete todos los campos.'); return; }
+    if (pass !== pass2) { alert('Las contraseñas no coinciden.'); return; }
+    if (pass.length < 6) { alert('La contraseña debe tener al menos 6 caracteres.'); return; }
+
+    const users = getUsers();
+    if (users.some(u => u.email === email)) { alert('Ya existe una cuenta con ese correo.'); return; }
+
+    const passwordHash = await sha256hex(pass);
+    const newUser = {
+      id: Date.now(),
+      name,
+      email,
+      passwordHash
+    };
+    users.push(newUser);
+    saveUsers(users);
+    alert('Registro exitoso. Ahora inicie sesión.');
+    window.location.href = 'login.html';
+  });
+  </script>
+</body>
+</html>
+

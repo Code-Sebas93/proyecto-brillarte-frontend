@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrillArte - Inicio</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="header">
+    <img src="img/logo.png" alt="Logo BrillArte" class="logo">
+    <nav class="nav">
+      <ul>
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="product.html">Productos</a></li>
+        <li><a href="cart.html">Carrito</a></li>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+        <li><a href="profile.html">perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Banner principal -->
+  <section class="hero">
+    <h1>Bienvenido a BrillArte</h1>
+    <p>Joyas y ropa con estilo único, diseñadas para ti.</p>
+    <a href="product.html" class="btn">Explorar productos</a>
+  </section>
+
+  <!-- Sección de productos destacados -->
+  <section class="products">
+    <h2>Productos Destacados</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="img/collar.jpg" alt="Collar elegante">
+        <h3>Collar Elegante</h3>
+        <p>$120.000</p>
+        <button class="btn" onclick="addToCart('Collar Elegante', 120000)">Añadir al carrito</button>
+      </div>
+
+      <div class="product-card">
+        <img src="img/anillo.jpg" alt="Anillo dorado">
+        <h3>Anillo Dorado</h3>
+        <p>$90.000</p>
+        <button class="btn" onclick="addToCart('Anillo Dorado', 90000)">Añadir al carrito</button>
+      </div>
+
+      <div class="product-card">
+        <img src="img/blusa.png" alt="Blusa moderna">
+        <h3>Blusa Moderna</h3>
+        <p>$70.000</p>
+        <button class="btn" onclick="addToCart('Blusa Moderna', 70000)">Añadir al carrito</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>&copy; 2025 BrillArte - Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>

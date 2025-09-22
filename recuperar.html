@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrillArte - Recuperar contraseña</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="header">
+    <img src="img/logo.png" alt="Logo BrillArte" class="logo" />
+    <nav class="nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="product.html">Productos</a></li>
+        <li><a href="cart.html">Carrito</a></li>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+        <li><a href="profile.html">perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card" aria-labelledby="rec-title">
+      <h1 id="rec-title">Recuperar contraseña</h1>
+
+      <!-- Paso 1: solicitar correo -->
+      <form id="requestResetForm" novalidate>
+        <label for="resetEmail">Ingrese su correo registrado</label>
+        <input id="resetEmail" name="email" type="email" required placeholder="correo@ejemplo.com">
+        <button type="submit" class="btn btn-primary">Solicitar recuperación</button>
+      </form>
+
+      <!-- Paso 2: si existe, mostrar form para nueva contraseña -->
+      <form id="doResetForm" class="hidden" novalidate>
+        <label for="newPassword">Nueva contraseña</label>
+        <input id="newPassword" type="password" required placeholder="Nueva contraseña">
+
+        <label for="newPassword2">Confirmar nueva contraseña</label>
+        <input id="newPassword2" type="password" required placeholder="Repita la nueva contraseña">
+
+        <button type="submit" class="btn btn-primary">Actualizar contraseña</button>
+      </form>
+
+      <div id="message" class="muted" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 BrillArte</p>
+  </footer>
+
+  <script>
+  async function sha256hex(message) {
+    const enc = new TextEncoder();
+    const data = enc.encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  function getUsers() {
+    try { return JSON.parse(localStorage.getItem('brillarte_users_v1')) || []; }
+    catch { return []; }
+  }
+  function saveUsers(u) { localStorage.setItem('brillarte_users_v1', JSON.stringify(u)); }
+
+  const requestForm = document.getElementById('requestResetForm');
+  const doResetForm = document.getElementById('doResetForm');
+  const msg = document.getElementById('message');
+  let resetTargetEmail = null;
+
+  requestForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('resetEmail').value.trim().toLowerCase();
+    if (!email) { alert('Ingrese un correo.'); return; }
+    const users = getUsers();
+    const user = users.find(u => u.email === email);
+    if (!user) {
+      msg.textContent = 'No existe una cuenta con ese correo.';
+      return;
+    }
+    // Simular envío de correo y mostrar formulario para reset
+    resetTargetEmail = email;
+    msg.textContent = 'Correo encontrado. Por seguridad en demo, ingrese la nueva contraseña abajo.';
+    requestForm.classList.add('hidden');
+    doResetForm.classList.remove('hidden');
+  });
+
+  doResetForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const p1 = document.getElementById('newPassword').value;
+    const p2 = document.getElementById('newPassword2').value;
+    if (!p1 || !p2) { alert('Complete ambos campos.'); return; }
+    if (p1 !== p2) { alert('Las contraseñas no coinciden.'); return; }
+    if (p1.length < 6) { alert('La contraseña debe tener al menos 6 caracteres.'); return; }
+    // actualizar usuario
+    const users = getUsers();
+    const idx = users.findIndex(u => u.email === resetTargetEmail);
+    if (idx === -1) { alert('Error interno.'); return; }
+    users[idx].passwordHash = await sha256hex(p1);
+    saveUsers(users);
+    alert('Contraseña actualizada correctamente. Inicie sesión con su nueva contraseña.');
+    window.location.href = 'login.html';
+  });
+  </script>
+</body>
+</html>

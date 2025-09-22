@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrillArte - Carrito</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="header">
+    <img src="img/logo.png" alt="Logo BrillArte" class="logo">
+    <nav class="nav">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="product.html">Productos</a></li>
+        <li><a href="cart.html" class="active">Carrito</a></li>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+        <li><a href="profile.html">perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Carrito -->
+  <main class="cart">
+    <h2>Mi Carrito</h2>
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+        <!-- Los productos añadidos aparecerán aquí -->
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <h3>Total: <span id="cart-total">$0</span></h3>
+      <a href="pago.html" class="btn">Proceder al Pago</a>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>&copy; 2025 BrillArte - Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>

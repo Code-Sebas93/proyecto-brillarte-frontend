@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrillArte - Productos</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="header">
+    <img src="img/logo.png" alt="Logo BrillArte" class="logo">
+    <nav class="nav">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="product.html" class="active">Productos</a></li>
+        <li><a href="cart.html">Carrito</a></li>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+        <li><a href="profile.html">perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Catálogo de productos -->
+  <main class="products">
+    <h2>Catálogo de Productos</h2>
+    <div class="product-grid">
+      <!-- Producto 1 -->
+      <div class="product-card">
+        <img src="img/collarplata.jpeg" alt="Collar Plata">
+        <h3>Collar de Plata</h3>
+        <p>$150.000</p>
+        <button class="btn" onclick="addToCart('Collar de Plata', 150000)">Añadir al carrito</button>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="product-card">
+        <img src="img/pulseraoro.png" alt="Pulsera oro">
+        <h3>Pulsera de Oro</h3>
+        <p>$250.000</p>
+        <button class="btn" onclick="addToCart('Pulsera de Oro', 250000)">Añadir al carrito</button>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="product-card">
+        <img src="img/reloj.jpg" alt="Reloj moderno">
+        <h3>Reloj Moderno</h3>
+        <p>$300.000</p>
+        <button class="btn" onclick="addToCart('Reloj Moderno', 300000)">Añadir al carrito</button>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="product-card">
+        <img src="img/vestido.jpg" alt="Vestido elegante">
+        <h3>Vestido Elegante</h3>
+        <p>$200.000</p>
+        <button class="btn" onclick="addToCart('Vestido Elegante', 200000)">Añadir al carrito</button>
+      </div>
+
+      <!-- Producto 5 -->
+      <div class="product-card">
+        <img src="img/camisa.jpeg" alt="Camisa clásica">
+        <h3>Camisa Clásica</h3>
+        <p>$80.000</p>
+        <button class="btn" onclick="addToCart('Camisa Clásica', 80000)">Añadir al carrito</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>&copy; 2025 BrillArte - Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>
+
